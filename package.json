@@ -1,0 +1,16 @@
+{
+  "name": "sculpt-ppl-app",
+  "version": "4.0.0",
+  "private": true,
+  "description": "SCULPT Hybrid Athlete \u2014 static local-first PWA with optional serverless nutrition AI.",
+  "scripts": {
+    "test": "node tests/hybrid/check.cjs",
+    "program:build": "python3 scripts/build-program.py"
+  },
+  "devDependencies": {
+    "jsdom": "30.1.3"
+  },
+  "dependencies": {
+    "@google/genai": "1.19.0"
+  }
+}
