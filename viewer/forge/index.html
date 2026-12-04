@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCULPT 3D exercise viewer</title>
+<style>
+  :root{--bg:#ffffff;--surface:#f3f5f9;--line:#e2e5ee;--text:#192335;--muted:#5c6478;--accent:#5275e8}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0;display:block;touch-action:none}
+  #hud{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:linear-gradient(transparent,#ffffffee 30%)}
+  button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 11px;min-height:36px;cursor:pointer}
+  button.active{background:var(--accent);color:#fff;border-color:transparent}
+  button:disabled{opacity:.4;cursor:default}
+  #status{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:var(--bg);text-align:center;padding:24px}
+  #status.hidden{display:none}
+  #status small{color:var(--muted);max-width:280px}
+  .spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #fsbtn{position:fixed;top:8px;right:8px}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="status"><div class="spinner"></div><small id="status-text">Loading 3D model…</small></div>
+<button id="fsbtn" aria-label="Fullscreen" title="Fullscreen">⤢</button>
+<div id="hud">
+  <button data-act="play" class="active">Pause</button>
+  <button data-act="restart">Restart</button>
+  <button data-act="speed" data-speed="1">1×</button>
+  <span style="flex:1"></span>
+  <button data-act="view" data-view="front">Front</button>
+  <button data-act="view" data-view="side">Side</button>
+  <button data-act="view" data-view="back">Back</button>
+  <button data-act="reset">Reset view</button>
+</div>
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three/build/three.module.js",
+  "three/addons/loaders/GLTFLoader.js":"./vendor/three/examples/jsm/loaders/GLTFLoader.js",
+  "three/addons/controls/OrbitControls.js":"./vendor/three/examples/jsm/controls/OrbitControls.js",
+  "three/addons/utils/SkeletonUtils.js":"./vendor/three/examples/jsm/utils/SkeletonUtils.js",
+  "three/addons/utils/BufferGeometryUtils.js":"./vendor/three/examples/jsm/utils/BufferGeometryUtils.js"
+}}
+</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
