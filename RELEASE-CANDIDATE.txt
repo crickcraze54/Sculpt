@@ -1,0 +1,1 @@
+SCULPT release candidate, 4 December 2026. Eight prescribed resistance movements still lack accurate 3D demos; the existing Vercel production project has not been identified in the connected account. See repository release/RELEASE-STATUS.md before deployment.
